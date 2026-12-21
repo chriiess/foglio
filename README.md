@@ -1,3 +1,5 @@
+> **简体中文界面**：本仓库是 [GetFoglio/foglio](https://github.com/GetFoglio/foglio) 的汉化分支，在官方 1.0.3 基础上新增 `zh-Hans` 界面语言（418 条界面文本，见 `app/Resources/zh-Hans.lproj/Localizable.strings`）。官网 / 上游：<https://getfoglio.app>。
+
 <p align="center">
   <img src="assets/icon-1024.png" width="160" alt="Foglio icon">
 </p>
