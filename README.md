@@ -38,9 +38,11 @@
 
 ## 如何获得中文界面
 
-本仓库不单独发布安装包，有两种方式：
+**方式零：直接下载（最省事）**
 
-**方式一：装官方版，再套用汉化（最快）**
+本仓库的 [Releases](https://github.com/chriiess/foglio/releases) 提供已在 GitHub Actions 上编译好的通用二进制 DMG（Apple silicon + Intel），下载后拖进「应用程序」即可，无需自己编译。
+
+**方式一：装官方版，再套用汉化**
 
 1. 从[官方 Releases](https://github.com/GetFoglio/foglio/releases/latest) 下载 `Foglio-1.0.3.dmg`，拖进「应用程序」。
 2. 在本仓库运行 `scripts/apply-zh.sh`：把 `zh-Hans.lproj` 复制进 `Foglio.app`、在 `Info.plist` 注册 `zh-Hans`，并重新做 ad-hoc 签名。
@@ -59,6 +61,18 @@ cd foglio
 scripts/build.sh          # 生成 build/Foglio.app，已含英文 / 意大利文 / 简体中文
 open build/Foglio.app
 ```
+
+**方式三：自己打 Release**
+
+推送任意匹配 `v*-zh*` 的标签（例如 `v1.0.3-zh1`），GitHub Actions 会自动在 macOS 运行器上编译并创建 Release：
+
+```sh
+git tag v1.0.3-zh1 && git push origin v1.0.3-zh1
+```
+
+标签里的版本号需与 `app/Info.plist` 的 `CFBundleShortVersionString` 一致；也可以在 Actions 页面手动运行 `Build & release (zh-Hans)`，只产出可下载的构建产物而不发 Release。
+
+> 本构建为 ad-hoc 签名、未公证，首次打开会被 Gatekeeper 拦截：macOS 14 右键 → **打开**；macOS 15+ 在**系统设置 → 隐私与安全性 → 仍要打开**。
 
 界面语言跟随系统。若系统语言不是中文而想单独给 Foglio 设成中文：**系统设置 → 通用 → 语言与地区 → 应用程序 → Foglio → 简体中文**（macOS 15 及以上支持，因为 `zh-Hans` 已在 `CFBundleLocalizations` 中登记）。
 
